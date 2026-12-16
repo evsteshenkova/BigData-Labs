@@ -36,3 +36,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+# Проверка реакции CI на ошибку
+raise AssertionError("Intentional CI failure test")
