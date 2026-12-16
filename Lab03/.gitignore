@@ -1,0 +1,12 @@
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.csv
+__pycache__/
+.ipynb_checkpoints/
+dbt/target/
+dbt/logs/
+reports/
+work/
+ci_artifacts/
+.prefect/

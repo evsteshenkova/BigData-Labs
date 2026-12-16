@@ -1,0 +1,10 @@
+name: hospital_lab
+version: '1.0.0'
+config-version: 2
+profile: hospital_lab
+model-paths: [models]
+macro-paths: [macros]
+test-paths: [tests]
+models:
+  hospital_lab:
+    +materialized: table

@@ -1,0 +1,48 @@
+name: Lab03 pipeline CI
+on:
+  push:
+    paths: ['Lab03/**', '.github/workflows/lab03.yml']
+  pull_request:
+    paths: ['Lab03/**', '.github/workflows/lab03.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Lab03
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tests/test_pipeline.py
+        env:
+          PREFECT_SERVER_ANALYTICS_ENABLED: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab03-staging
+          path: Lab03/ci_artifacts/
+  release-demo:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3
+      - uses: actions/download-artifact@v4
+        with:
+          name: lab03-staging
+          path: Lab03/ci_artifacts
+      - run: python release_demo.py
+        working-directory: Lab03
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab03-release-demo
+          path: Lab03/ci_artifacts/release/

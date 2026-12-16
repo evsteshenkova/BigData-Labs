@@ -1,0 +1,36 @@
+version: 2
+models:
+  - name: stg_admissions
+    columns:
+      - name: idempotency_key
+        tests: [unique, not_null]
+      - name: patient_id
+        tests: [unique, not_null]
+  - name: dim_calendar
+    columns:
+      - name: day
+        tests: [unique, not_null]
+  - name: fact_admissions
+    columns:
+      - name: idempotency_key
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('stg_admissions')
+              field: idempotency_key
+      - name: admission_date
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_calendar')
+              field: day
+      - name: readmitted_flag
+        tests:
+          - accepted_values:
+              values: [0, 1]
+              quote: false
+  - name: daily_demand
+    columns:
+      - name: day
+        tests: [unique, not_null]
