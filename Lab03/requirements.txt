@@ -1,0 +1,10 @@
+pandas==2.2.3
+numpy>=1.26,<3
+duckdb==1.4.3
+prefect==3.4.25
+great-expectations==1.8.1
+dbt-core==1.9.10
+dbt-duckdb==1.9.6
+holidays==0.85
+matplotlib==3.9.4
+fastapi==0.116.1
