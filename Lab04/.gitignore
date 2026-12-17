@@ -1,0 +1,10 @@
+*.csv
+*.parquet
+*.db
+*.sqlite
+*.duckdb
+__pycache__/
+lab04_project/
+artifacts/
+mlruns/
+.venv/
